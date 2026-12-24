@@ -125,9 +125,30 @@
         @keyframes blink { 0% { opacity: 0.2; } 20% { opacity: 1; } 100% { opacity: 0.2; } }
         .fade-in { opacity: 0; transform: translateY(30px); transition: 0.8s ease-out; }
         .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        /* Admin */
+        .admin-link { position: absolute; top: 16px; right: 20px; font-size: 0.85em; color: #777; }
+        .admin-link:hover { color: var(--accent-color); }
+        .admin-bar {
+            display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+            background: var(--card-bg); border: 1px solid var(--accent-color); border-radius: 8px;
+            padding: 10px 14px; margin-bottom: 30px; font-size: 0.9em;
+        }
+        .admin-bar strong { color: var(--accent-color); margin-right: auto; }
+        .admin-bar a.admin-action { background: var(--accent-color); color: #121212; padding: 5px 12px; border-radius: 6px; font-weight: 600; }
+        .admin-bar a.admin-action:hover { text-decoration: none; opacity: 0.85; }
+        .admin-bar button { padding: 5px 12px; background: transparent; color: var(--text-color); border: 1px solid #555; }
+        [hidden] { display: none !important; }
     </style>
 </head>
 <body>
+
+    <a href="admin.html" class="admin-link" id="admin-link">Admin</a>
+    <div class="admin-bar" id="admin-bar" hidden>
+        <strong>Admin mode</strong>
+        <a href="admin.html" class="admin-action">Tailor cover letter</a>
+        <button type="button" id="admin-logout">Log out</button>
+    </div>
 
     <header class="fade-in">
         <img src="profile.jpeg" alt="Jalal Abdel Halim" class="profile-img">
@@ -232,6 +253,18 @@
 
     <script>
         document.addEventListener("DOMContentLoaded", function() {
+            // Admin mode: admin.html stores the unlocked data for this tab's session
+            let isAdmin = false;
+            try { isAdmin = !!sessionStorage.getItem("jah-admin"); } catch {}
+            if (isAdmin) {
+                document.getElementById('admin-bar').hidden = false;
+                document.getElementById('admin-link').hidden = true;
+            }
+            document.getElementById('admin-logout').addEventListener('click', () => {
+                try { sessionStorage.removeItem("jah-admin"); } catch {}
+                location.reload();
+            });
+
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
             }, { threshold: 0.15 });
