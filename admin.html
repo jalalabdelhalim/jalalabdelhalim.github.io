@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Admin | Jalal Abdel Halim</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --text-color: #ECECEC;
+            --muted: #aaa;
+            --accent-color: #4da6ff;
+            --border-color: #333;
+            --card-bg: #1e1e1e;
+            --input-bg: #2a2a2a;
+            --error: #ff6b6b;
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 30px 16px 40px;
+            line-height: 1.6;
+        }
+        a { color: var(--accent-color); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        [hidden] { display: none !important; }
+
+        .topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+        h1 { margin: 0; font-size: 1.6em; }
+        h2 { color: var(--accent-color); font-size: 1.1em; margin: 0 0 14px; }
+
+        .card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 24px; }
+        .login { max-width: 380px; margin: 60px auto; }
+        label { display: block; font-size: 0.85em; color: var(--muted); margin: 12px 0 4px; }
+        label .opt { color: #777; font-weight: 400; }
+        input, select, textarea {
+            width: 100%; background: var(--input-bg); color: var(--text-color); border: 1px solid #444;
+            border-radius: 6px; padding: 9px 10px; font: inherit; font-size: 0.95em;
+        }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent-color); }
+        .error { color: var(--error); font-size: 0.9em; min-height: 1.4em; margin-top: 10px; }
+
+        button, .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            background: #e0e0e0; color: #121212; border: none; padding: 9px 16px; border-radius: 6px;
+            font: inherit; font-weight: 600; font-size: 0.9em; cursor: pointer; transition: opacity 0.2s;
+        }
+        button:hover:not(:disabled) { opacity: 0.85; }
+        button:disabled { background: #444; color: #777; cursor: not-allowed; }
+        button.secondary { background: transparent; color: var(--text-color); border: 1px solid #555; }
+        button.primary { background: var(--accent-color); color: #121212; }
+        .full { width: 100%; margin-top: 16px; }
+
+        .tools { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+        .tool-btn { background: var(--card-bg); color: var(--text-color); border: 1px solid var(--border-color); padding: 14px 18px; text-align: left; }
+        .tool-btn[aria-pressed="true"] { border-color: var(--accent-color); }
+        .tool-btn small { display: block; color: var(--muted); font-weight: 400; }
+
+        .tabs { display: inline-flex; background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 8px; padding: 4px; margin-bottom: 6px; }
+        .tabs button { background: transparent; color: var(--muted); padding: 7px 14px; }
+        .tabs button[aria-selected="true"] { background: var(--accent-color); color: #121212; }
+
+        .letter-grid { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 20px; align-items: start; }
+        .row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+        #letter-text { min-height: 640px; font-family: Georgia, "Times New Roman", serif; font-size: 0.95em; line-height: 1.55; resize: vertical; }
+        .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+        .hint { font-size: 0.82em; color: #888; margin-top: 8px; }
+        .status { font-size: 0.85em; color: var(--accent-color); min-height: 1.3em; margin-top: 8px; }
+
+        @media (max-width: 760px) {
+            .letter-grid { grid-template-columns: 1fr; }
+            #letter-text { min-height: 480px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topbar">
+        <a href="index.html">&larr; Back to home</a>
+        <button type="button" class="secondary" id="logout-btn" hidden>Log out</button>
+    </div>
+
+    <!-- Login -->
+    <main id="login-view" class="card login">
+        <h1>Admin</h1>
+        <form id="login-form" autocomplete="on">
+            <label for="username">Username</label>
+            <input id="username" name="username" autocomplete="username" required>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button type="submit" class="primary full" id="login-btn">Log in</button>
+            <div class="error" id="login-error" role="alert"></div>
+        </form>
+    </main>
+
+    <!-- Dashboard -->
+    <main id="admin-view" hidden>
+        <h1 style="margin-bottom: 18px;">Welcome back, Jalal</h1>
+
+        <div class="tools">
+            <button type="button" class="tool-btn" aria-pressed="true" data-tool="cover-letter">
+                Tailor cover letter <small>Fill in the job, download a PDF</small>
+            </button>
+        </div>
+
+        <section id="cover-letter" class="card">
+            <h2>Tailor cover letter</h2>
+            <div class="letter-grid">
+                <form id="letter-form">
+                    <div class="tabs" role="tablist" aria-label="Letter type">
+                        <button type="button" role="tab" aria-selected="true" data-type="academic">Postdoc / Research</button>
+                        <button type="button" role="tab" aria-selected="false" data-type="corporate">Corporate</button>
+                    </div>
+
+                    <label for="f-position">Position title</label>
+                    <input id="f-position" name="position" placeholder="Postdoctoral Researcher in Secure AI" required>
+
+                    <label for="f-organization" id="l-organization">University / institution</label>
+                    <input id="f-organization" name="organization" placeholder="TU Munich" required>
+
+                    <label for="f-department" id="l-department">Department, lab or group <span class="opt">(optional)</span></label>
+                    <input id="f-department" name="department" placeholder="Chair of IT Security">
+
+                    <label for="f-location">Location</label>
+                    <input id="f-location" name="location" placeholder="Munich, Germany" required>
+
+                    <label for="f-recipient">Hiring manager / PI name <span class="opt">(optional)</span></label>
+                    <input id="f-recipient" name="recipient" placeholder="Prof. Jane Smith">
+
+                    <label for="f-focus">Why this place? <span class="opt">(optional, finishes the sentence)</span></label>
+                    <textarea id="f-focus" name="focus" rows="3" placeholder="its work on robust intrusion detection for industrial networks"></textarea>
+
+                    <label for="f-source">Where you found the posting <span class="opt">(optional)</span></label>
+                    <input id="f-source" name="source" placeholder="EURAXESS">
+
+                    <div class="row">
+                        <div>
+                            <label for="f-start">Available from</label>
+                            <input id="f-start" name="start" value="early 2028">
+                        </div>
+                        <div>
+                            <label for="f-format">Format</label>
+                            <select id="f-format" name="format">
+                                <option value="us">US (Letter)</option>
+                                <option value="eu">Europe (A4)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <p class="hint">The date is filled in automatically. Anything you type in the letter on the right is kept until you change a field here.</p>
+                </form>
+
+                <div>
+                    <label for="letter-text" style="margin-top: 0;">Letter <span class="opt">(editable)</span></label>
+                    <textarea id="letter-text" spellcheck="true"></textarea>
+                    <div class="actions">
+                        <button type="button" class="primary" id="pdf-btn">&#8595; Download PDF</button>
+                        <button type="button" class="secondary" id="copy-btn">Copy text</button>
+                        <button type="button" class="secondary" id="reset-btn">Reset letter</button>
+                    </div>
+                    <div class="status" id="letter-status" role="status"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Admin data lives encrypted in admin/vault.json (see tools/vault.mjs).
+        // Logging in derives the key from username + password and decrypts it;
+        // there is no other check, so a wrong password simply fails to decrypt.
+        const SESSION_KEY = "jah-admin";
+        const VAULT_URL = "admin/vault.json";
+
+        const unb64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+        const unlock = async (user, pass) => {
+            const vault = await fetch(VAULT_URL, { cache: "no-cache" }).then(r => r.json());
+            const material = await crypto.subtle.importKey("raw", new TextEncoder().encode(user.trim().toLowerCase() + ":" + pass), "PBKDF2", false, ["deriveKey"]);
+            const key = await crypto.subtle.deriveKey(
+                { name: "PBKDF2", salt: unb64(vault.salt), iterations: vault.iter, hash: "SHA-256" },
+                material, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+            const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(vault.iv) }, key, unb64(vault.ct));
+            return new TextDecoder().decode(pt);
+        };
+
+        const readSession = () => {
+            try { const s = sessionStorage.getItem(SESSION_KEY); return s ? JSON.parse(s) : null; }
+            catch { return null; }
+        };
+
+        const loginView = document.getElementById("login-view");
+        const adminView = document.getElementById("admin-view");
+        const logoutBtn = document.getElementById("logout-btn");
+
+        document.getElementById("login-form").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById("login-btn");
+            const err = document.getElementById("login-error");
+            btn.disabled = true; btn.textContent = "Checking..."; err.textContent = "";
+            try {
+                const plain = await unlock(document.getElementById("username").value, document.getElementById("password").value);
+                try { sessionStorage.setItem(SESSION_KEY, plain); } catch { /* private mode: stay logged in on this page only */ }
+                showAdmin(JSON.parse(plain));
+            } catch {
+                err.textContent = "Wrong username or password.";
+            } finally {
+                btn.disabled = false; btn.textContent = "Log in";
+            }
+        });
+
+        logoutBtn.addEventListener("click", () => {
+            try { sessionStorage.removeItem(SESSION_KEY); } catch {}
+            location.href = "index.html";
+        });
+
+        // ---------------------- cover letter ----------------------
+        let DATA = null;
+        let letterType = "academic";
+        const form = document.getElementById("letter-form");
+        const letterText = document.getElementById("letter-text");
+        const status = document.getElementById("letter-status");
+
+        const LABELS = {
+            academic: { organization: "University / institution", department: "Department, lab or group", orgPh: "TU Munich", depPh: "Chair of IT Security", posPh: "Postdoctoral Researcher in Secure AI", recPh: "Prof. Jane Smith" },
+            corporate: { organization: "Company", department: "Team or division", orgPh: "CrowdStrike", depPh: "Threat Research", posPh: "Security Machine Learning Engineer", recPh: "Jane Smith" }
+        };
+
+        const formatDate = (fmt) => new Date().toLocaleDateString(fmt === "eu" ? "en-GB" : "en-US", { day: "numeric", month: "long", year: "numeric" });
+
+        const fields = () => {
+            const f = Object.fromEntries(new FormData(form).entries());
+            Object.keys(f).forEach(k => { f[k] = f[k].trim(); });
+            f.focus = f.focus.replace(/\.+$/, ""); // the template ends that sentence itself
+            const tpl = DATA.templates[letterType];
+            f.date = formatDate(f.format);
+            f.salutation = f.recipient || tpl.salutationDefault;
+            f.start = f.start || "early 2028";
+            return f;
+        };
+
+        // {{name}} fills a field. [[ ... ]] is dropped when any field inside it is empty,
+        // and a line left empty only because of that is dropped too.
+        const fill = (template, f) => template.split("\n").map(line => {
+            const filled = line
+                .replace(/\[\[(.*?)\]\]/g, (_, seg) => /\{\{(\w+)\}\}/.test(seg) && [...seg.matchAll(/\{\{(\w+)\}\}/g)].some(m => !f[m[1]]) ? "" : seg)
+                .replace(/\{\{(\w+)\}\}/g, (_, k) => f[k] || "");
+            return line.trim() && !filled.trim() ? null : filled;
+        }).filter(l => l !== null).join("\n").replace(/[ \t]+\n/g, "\n").replace(/ {2,}/g, " ");
+
+        const regenerate = () => {
+            if (!DATA) return;
+            letterText.value = fill(DATA.templates[letterType].body, fields());
+            status.textContent = "";
+        };
+
+        const setType = (type) => {
+            letterType = type;
+            document.querySelectorAll("#letter-form .tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.type === type));
+            const L = LABELS[type];
+            document.getElementById("l-organization").textContent = L.organization;
+            document.getElementById("l-department").innerHTML = L.department + ' <span class="opt">(optional)</span>';
+            document.getElementById("f-organization").placeholder = L.orgPh;
+            document.getElementById("f-department").placeholder = L.depPh;
+            document.getElementById("f-position").placeholder = L.posPh;
+            document.getElementById("f-recipient").placeholder = L.recPh;
+            regenerate();
+        };
+
+        document.querySelectorAll("#letter-form .tabs button").forEach(b => b.addEventListener("click", () => setType(b.dataset.type)));
+        form.addEventListener("input", regenerate);
+        form.addEventListener("change", regenerate);
+        document.getElementById("reset-btn").addEventListener("click", regenerate);
+
+        document.getElementById("copy-btn").addEventListener("click", async () => {
+            try { await navigator.clipboard.writeText(letterText.value); status.textContent = "Copied to clipboard."; }
+            catch { letterText.select(); status.textContent = "Press Ctrl+C / Cmd+C to copy."; }
+        });
+
+        const loadJsPDF = () => window.jspdf ? Promise.resolve() : new Promise((resolve, reject) => {
+            const s = document.createElement("script");
+            s.src = "vendor/jspdf-2.5.1.umd.min.js";
+            s.onload = resolve; s.onerror = reject;
+            document.head.appendChild(s);
+        });
+
+        document.getElementById("pdf-btn").addEventListener("click", async () => {
+            const f = fields();
+            if (!f.position || !f.organization) { status.textContent = "Fill in at least the position and the organization."; return; }
+            status.textContent = "Building PDF...";
+            try { await loadJsPDF(); }
+            catch { status.textContent = "Couldn't load the PDF library. Refresh the page and try again."; return; }
+
+            const eu = f.format === "eu";
+            const doc = new window.jspdf.jsPDF({ unit: "pt", format: eu ? "a4" : "letter" });
+            const W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
+            const M = 56, width = W - 2 * M, lh = 13.6;
+            const p = DATA.profile;
+
+            doc.setFont("times", "bold"); doc.setFontSize(18);
+            doc.text(p.name, W / 2, M, { align: "center" });
+            doc.setFont("times", "normal"); doc.setFontSize(10);
+            doc.text(eu ? p.contactEu : p.contactUs, W / 2, M + 16, { align: "center" });
+            doc.setLineWidth(0.5); doc.line(M, M + 26, W - M, M + 26);
+
+            doc.setFontSize(11);
+            let y = M + 52;
+            letterText.value.replace(/\r/g, "").split("\n").forEach(para => {
+                const lines = para.trim() ? doc.splitTextToSize(para, width) : [""];
+                lines.forEach(line => {
+                    if (y > H - M) { doc.addPage(); y = M; }
+                    doc.text(line, M, y);
+                    y += lh;
+                });
+            });
+
+            const slug = f.organization.replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "");
+            doc.save("Jalal_AbdelHalim_Cover_Letter_" + (slug || "Draft") + ".pdf");
+            status.textContent = "Downloaded.";
+        });
+
+        const showAdmin = (data) => {
+            DATA = data;
+            loginView.hidden = true;
+            adminView.hidden = false;
+            logoutBtn.hidden = false;
+            setType(letterType);
+        };
+
+        const session = readSession();
+        if (session) showAdmin(session);
+    </script>
+</body>
+</html>

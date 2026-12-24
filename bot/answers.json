@@ -50,9 +50,10 @@
     ]
   },
   "fallback": [
-    "Hmm, I'm not sure about that one 🤔 Try asking about my research, papers, hobbies, where I'm from, or when I graduate!",
-    "Good question, but I don't have an answer for that here 😅 You can always email me at [jalalabdelhalim1@gmail.com](mailto:jalalabdelhalim1@gmail.com).",
-    "I didn't quite get that 🙃 Ask me about my work, my teaching, the games I play, or how to reach me."
+    "Hmm, I'm not sure about that one 🤔 Try asking about my research, papers, hobbies, where I'm from, or for a cybersecurity tip!",
+    "Good question, but my clone didn't get briefed on that 😅 Ask the real me at [jalalabdelhalim1@gmail.com](mailto:jalalabdelhalim1@gmail.com).",
+    "I didn't quite get that 🙃 Try rephrasing, or ask me about my work, teaching, games, or even a joke.",
+    "That one went over my keyword-matching head 😅 Type 'help' to see what I can talk about."
   ],
   "noMore": "That's about all I've got on that one 😄 Ask me something else, or email me at [jalalabdelhalim1@gmail.com](mailto:jalalabdelhalim1@gmail.com).",
   "intents": [
@@ -130,7 +131,12 @@
         "born",
         "home country",
         "move to the us",
-        "moved"
+        "moved",
+        "ethnicity",
+        "ethnic",
+        "arab",
+        "race",
+        "heritage"
       ],
       "answer": "I'm originally from Lebanon 🇱🇧 and grew up there. I moved to the US when I started university, and I've been in Toledo ever since.",
       "more": "Arabic is my native language, and I'm learning German now too 🇩🇪"
@@ -183,7 +189,6 @@
       "kw": [
         "how did you get into",
         "got into",
-        "get into",
         "why cybersecurity",
         "why cyber",
         "why security",
@@ -192,7 +197,8 @@
         "kali",
         "parrot",
         "parrot os",
-        "linux journey"
+        "linux journey",
+        "you get into"
       ],
       "answer": "Honestly, it started when I installed Parrot OS on my computer 🐧 I loved how Linux felt and all the stuff I could do with it, and that pulled me straight into cybersecurity.",
       "more": "Then during my master's I realized I really liked research, which is how I ended up doing a PhD 📚"
@@ -340,7 +346,10 @@
         "twitter",
         "thesis",
         "master's thesis",
-        "masters thesis"
+        "masters thesis",
+        "spam detection",
+        "spam detector",
+        "multimodal"
       ],
       "answer": "My master's thesis was about building a versatile tool for social media spam detection 📬 It turned into an IEEE CSCE 2023 paper and a 2025 book chapter with De Gruyter Brill. [Read the thesis](https://etd.ohiolink.edu/acprod/odb_etd/ws/send_file/send?accession=toledo1683279391214158&disposition=inline)."
     },
@@ -540,7 +549,21 @@
         "recruit"
       ],
       "answer": "I'm looking for a postdoc 🔎 ideally somewhere I can use hypervisors like Proxmox to build isolated environments, run simulations, and solve real problems. In an isolated environment there's no risk of exposing the network to something bad, which makes it perfect for security work.",
-      "more": "If you have something in mind, email me at [jalalabdelhalim1@gmail.com](mailto:jalalabdelhalim1@gmail.com) 📬"
+      "more": "If you have something in mind, email me at [jalalabdelhalim1@gmail.com](mailto:jalalabdelhalim1@gmail.com) 📬",
+      "cases": [
+        {
+          "when": [
+            "industry",
+            "corporate",
+            "company",
+            "companies",
+            "industry job",
+            "industry jobs",
+            "engineer role"
+          ],
+          "answer": "Yes! 🙂 A postdoc is my first choice, but I'm also open to industry roles in security and ML engineering. Here's [my CV](resume.html), and you can reach me at [jalalabdelhalim1@gmail.com](mailto:jalalabdelhalim1@gmail.com)."
+        }
+      ]
     },
     {
       "id": "graduation",
@@ -557,7 +580,8 @@
         "defense",
         "complete"
       ],
-      "answer": "I'm expecting to finish my PhD in December 2027 🎓"
+      "answer": "I'm expecting to finish my PhD in December 2027 🎓",
+      "more": "After that, I'm hoping to land a postdoc 🔎 ideally somewhere I can keep building isolated environments for security research."
     },
     {
       "id": "education",
@@ -612,7 +636,11 @@
         "gta",
         "grand theft auto",
         "hogwarts",
-        "hogwarts legacy"
+        "hogwarts legacy",
+        "favorite game",
+        "favourite game",
+        "favorite video game",
+        "favorite games"
       ],
       "cases": [
         {
@@ -684,7 +712,13 @@
         "traveling",
         "travelling",
         "trip",
-        "explore"
+        "explore",
+        "traveled",
+        "travelled",
+        "countries",
+        "visited",
+        "been to",
+        "places you've been"
       ],
       "cases": [
         {
@@ -727,7 +761,13 @@
             "traveling",
             "travelling",
             "trip",
-            "explore"
+            "explore",
+            "traveled",
+            "travelled",
+            "countries",
+            "visited",
+            "been to",
+            "places you've been"
           ],
           "answer": "I love traveling ✈️ especially exploring new cities."
         }
@@ -748,7 +788,8 @@
         "espresso",
         "latte"
       ],
-      "answer": "Coffee ☕ for sure."
+      "answer": "Coffee ☕ for sure.",
+      "more": "Probably more cups than I should admit during paper deadlines ☕☕☕"
     },
     {
       "id": "food",
@@ -762,9 +803,36 @@
         "burger",
         "burgers",
         "hungry",
-        "cuisine"
+        "cuisine",
+        "lebanese food",
+        "hummus",
+        "shawarma",
+        "falafel",
+        "manakish",
+        "tabbouleh",
+        "pizza",
+        "sushi",
+        "dessert",
+        "sweet tooth",
+        "breakfast",
+        "lunch",
+        "dinner"
       ],
-      "answer": "This is probably disappointing, but... burgers 🍔 honestly."
+      "answer": "This is probably disappointing, but... burgers 🍔 honestly.",
+      "cases": [
+        {
+          "when": [
+            "lebanese food",
+            "hummus",
+            "shawarma",
+            "falafel",
+            "manakish",
+            "tabbouleh"
+          ],
+          "answer": "Being Lebanese 🇱🇧 I'm basically required to say Lebanese food is the best. But day to day? Burgers 🍔 honestly."
+        }
+      ],
+      "more": "I love cooking too 🍳 so I'm not just eating burgers, I promise lol."
     },
     {
       "id": "schedule",
@@ -799,7 +867,11 @@
         "cv",
         "curriculum vitae",
         "download",
-        "pdf"
+        "pdf",
+        "see your resume",
+        "see your cv",
+        "your resume",
+        "your cv"
       ],
       "answer": "Sure! 📄 You can [read it online](resume.html), or grab the PDF that fits: [US CV](resume.pdf) or [EU CV](resume_eu.pdf)."
     },
@@ -844,6 +916,1117 @@
       "more": "If you want end-to-end encryption, import my [PGP public key](pgp-key.asc) (ed25519), or fetch it from keys.openpgp.org:\ngpg --keyserver hkps://keys.openpgp.org --search-keys jalal6d6f@gmail.com\nFingerprint: B270 F880 5F29 5492 26E3  BE22 FFC5 FA38 0051 15A6"
     },
     {
+      "id": "age",
+      "kw": [
+        "how old",
+        "your age",
+        "age",
+        "years old",
+        "birthday",
+        "when were you born",
+        "date of birth",
+        "birth year",
+        "bday"
+      ],
+      "answer": [
+        "Old enough to have three degrees, young enough to still lose fights with LaTeX 😄 Let's just say I'm in my PhD years.",
+        "A gentleman never tells 😎 Let's just say I'm somewhere between my master's thesis and my dissertation defense."
+      ],
+      "cases": [
+        {
+          "when": [
+            "birthday",
+            "when were you born",
+            "date of birth",
+            "bday"
+          ],
+          "answer": "I keep my birthday off the internet 🎂 Security guy habits: that's a classic password-reset question lol."
+        }
+      ]
+    },
+    {
+      "id": "relationship",
+      "kw": [
+        "married",
+        "single",
+        "girlfriend",
+        "boyfriend",
+        "wife",
+        "husband",
+        "relationship",
+        "dating",
+        "date me",
+        "partner",
+        "crush",
+        "engaged",
+        "taken"
+      ],
+      "answer": [
+        "I keep my personal life offline 😄 My most serious relationship right now is with my dissertation.",
+        "That's classified 🔐 But my dissertation and I are very committed to each other until December 2027."
+      ]
+    },
+    {
+      "id": "love",
+      "kw": [
+        "i love you",
+        "love you",
+        "marry me",
+        "do you love me",
+        "be my",
+        "you're cute",
+        "youre cute",
+        "you are cute",
+        "handsome"
+      ],
+      "answer": "Aww 😊 that's sweet, but I'm a scripted chatbot. The real Jalal is probably busy debugging something."
+    },
+    {
+      "id": "family",
+      "kw": [
+        "family",
+        "sibling",
+        "siblings",
+        "brother",
+        "sister",
+        "parents",
+        "mom",
+        "mother",
+        "dad",
+        "father",
+        "kids",
+        "children",
+        "son",
+        "daughter"
+      ],
+      "answer": "Family means a lot to me 💙 but I keep the details off the internet. My mom did raise me right though, so this chatbot is very polite 😄"
+    },
+    {
+      "id": "pets",
+      "kw": [
+        "pet",
+        "pets",
+        "dog",
+        "dogs",
+        "cat",
+        "cats",
+        "puppy",
+        "kitten",
+        "cats or dogs",
+        "dogs or cats"
+      ],
+      "answer": "That's one the real Jalal never told his digital clone 😅 Ask him directly: [jalalabdelhalim1@gmail.com](mailto:jalalabdelhalim1@gmail.com)"
+    },
+    {
+      "id": "beliefs",
+      "kw": [
+        "religion",
+        "religious",
+        "god",
+        "pray",
+        "faith",
+        "politics",
+        "political",
+        "vote",
+        "voting",
+        "election",
+        "democrat",
+        "republican",
+        "left wing",
+        "right wing",
+        "president"
+      ],
+      "answer": "I keep religion and politics off my website 🙂 Happy to talk security, machine learning, table tennis, or burgers though!"
+    },
+    {
+      "id": "appearance",
+      "kw": [
+        "how tall",
+        "height",
+        "what do you look like",
+        "look like",
+        "picture",
+        "photo",
+        "selfie",
+        "pic"
+      ],
+      "answer": "That's me in the photo at the top of the page 📸",
+      "cases": [
+        {
+          "when": [
+            "how tall",
+            "height"
+          ],
+          "answer": "Tall enough to reach the top of a server rack 😄 That's all the clone knows."
+        }
+      ]
+    },
+    {
+      "id": "money",
+      "kw": [
+        "salary",
+        "money",
+        "stipend",
+        "rich",
+        "income",
+        "compensation",
+        "salary expectation",
+        "salary expectations",
+        "how much do you make",
+        "paid",
+        "pay"
+      ],
+      "answer": "Ha, I'll save money talk for an actual offer 😄 If you have a position in mind, email me at [jalalabdelhalim1@gmail.com](mailto:jalalabdelhalim1@gmail.com)."
+    },
+    {
+      "id": "relocate",
+      "kw": [
+        "relocate",
+        "relocation",
+        "move to",
+        "willing to move",
+        "europe",
+        "european",
+        "abroad",
+        "germany",
+        "remote",
+        "remote work",
+        "hybrid",
+        "on-site",
+        "onsite",
+        "visa",
+        "work authorization",
+        "sponsorship",
+        "green card",
+        "citizen",
+        "citizenship",
+        "work permit",
+        "remotely",
+        "work from home",
+        "wfh"
+      ],
+      "answer": "I'm open to relocating for the right position, in the US or in Europe 🌍 That's why I keep both a [US and an EU CV](resume.html), and part of why I'm learning German 🇩🇪",
+      "cases": [
+        {
+          "when": [
+            "visa",
+            "work authorization",
+            "sponsorship",
+            "green card",
+            "citizen",
+            "citizenship",
+            "work permit"
+          ],
+          "answer": "For visa and work authorization details, email me and I'll give you the specifics for your country 🙂 [jalalabdelhalim1@gmail.com](mailto:jalalabdelhalim1@gmail.com)"
+        },
+        {
+          "when": [
+            "remote",
+            "remote work",
+            "hybrid",
+            "remotely",
+            "work from home",
+            "wfh"
+          ],
+          "answer": "I'm flexible 🙂 That said, a lot of my work involves real hardware and isolated lab networks, so I like being close to the infrastructure."
+        }
+      ]
+    },
+    {
+      "id": "strengths",
+      "kw": [
+        "strength",
+        "strengths",
+        "good at",
+        "best at",
+        "superpower",
+        "talent",
+        "talented"
+      ],
+      "answer": "My biggest strength is that I can do both halves 🔧🧠 I build the infrastructure (Proxmox testbeds, containers, data pipelines) and then run the ML and security research on top of it. That makes me fast at going from an idea to a working experiment."
+    },
+    {
+      "id": "weakness",
+      "kw": [
+        "weakness",
+        "weaknesses",
+        "bad at",
+        "worst at",
+        "improve on",
+        "work on yourself",
+        "flaw",
+        "flaws"
+      ],
+      "answer": "Presenting used to be my weak spot 😅 I honestly hated it. So I did more of it: TA sessions, workshops, the Design Expo. Now I actually enjoy it. My current one: I'll happily rebuild a whole lab environment when a quick fix would do lol."
+    },
+    {
+      "id": "hire_me",
+      "kw": [
+        "why should we hire",
+        "why should i hire",
+        "why hire you",
+        "hire you",
+        "what makes you different",
+        "what makes you unique",
+        "stand out",
+        "unique",
+        "value you bring",
+        "what can you bring"
+      ],
+      "answer": "Because I build the systems I study 🛠️ I can stand up an isolated test network, attack the ML models running on it, and write the paper. Five publications, a lab that cut student setup time from hours to under 30 minutes, and lots of teaching on top. [Here's the full CV](resume.html)."
+    },
+    {
+      "id": "teamwork",
+      "kw": [
+        "teamwork",
+        "team player",
+        "work in a team",
+        "work with others",
+        "collaborative",
+        "leadership",
+        "lead",
+        "leader",
+        "mentor students",
+        "mentoring"
+      ],
+      "answer": "Most of my papers are team efforts with co-authors across two universities 🤝 I also train our CyberForce competition team and supported 55+ students as a TA, so leading and working with people is a big part of what I do."
+    },
+    {
+      "id": "challenge",
+      "kw": [
+        "biggest challenge",
+        "challenge",
+        "challenges",
+        "hardest",
+        "difficult",
+        "struggle",
+        "failure",
+        "failed",
+        "mistake",
+        "obstacle"
+      ],
+      "answer": "The hardest part of my adversarial ML work was making it real 🛡️ Attacks that look perfect on a dataset don't always survive a live network. Rebuilding adversarial flows into packet captures and replaying them on an isolated testbed took a lot of trial and error, but that's also where the interesting results came from."
+    },
+    {
+      "id": "experience",
+      "kw": [
+        "experience",
+        "work experience",
+        "internship",
+        "intern",
+        "o-i",
+        "oi glass",
+        "o-i glass",
+        "previous job",
+        "worked at",
+        "industry experience",
+        "employer"
+      ],
+      "answer": "Besides research and teaching at the University of Toledo (since 2021), I interned in IT at O-I Glass in 2022 💼 I built Power BI dashboards combining Rapid7 and ServiceNow data, wrote automation scripts, and managed wireless access points and device security.",
+      "more": "The full timeline is on my [CV](resume.html) 📄"
+    },
+    {
+      "id": "llm_project",
+      "kw": [
+        "local llm",
+        "large language model",
+        "language model",
+        "on-premises",
+        "on-prem",
+        "llm assistant",
+        "student assistant",
+        "self-hosted",
+        "self hosted",
+        "ollama"
+      ],
+      "answer": "I integrated an on-premises large language model into our course lab platform as a student assistant 🤖 Everything runs on local infrastructure, so student data never leaves the building. Privacy-by-design is a big theme for me."
+    },
+    {
+      "id": "jokes",
+      "kw": [
+        "joke",
+        "jokes",
+        "funny",
+        "make me laugh",
+        "pun",
+        "humor",
+        "humour",
+        "laugh"
+      ],
+      "answer": [
+        "Why did the hacker break up with the firewall? 💔 It kept blocking all his advances.",
+        "There are 10 types of people in the world: those who understand binary and those who don't 🤓",
+        "I'd tell you a UDP joke, but you might not get it 📦",
+        "My password is the last 8 digits of pi. Good luck 🥧",
+        "Why do Java developers wear glasses? Because they can't C# 👓",
+        "A SQL query walks into a bar, walks up to two tables and asks: 'Can I join you?' 🍻",
+        "How many PhD students does it take to change a lightbulb? Just one, but it takes five years and a committee 💡"
+      ]
+    },
+    {
+      "id": "help",
+      "generic": true,
+      "kw": [
+        "help",
+        "what can you do",
+        "what can i ask",
+        "what should i ask",
+        "options",
+        "menu",
+        "commands",
+        "topics",
+        "what do you know",
+        "suggest",
+        "ideas"
+      ],
+      "answer": "You can ask me pretty much anything 😄 For example:\n• Research & papers\n• My CV, education, or experience\n• Teaching, workshops, CyberForce\n• Cybersecurity tips or how to get into security\n• Where I'm from, languages, hobbies, games, food\n• Jokes, if you need one 🙃"
+    },
+    {
+      "id": "weather",
+      "kw": [
+        "weather",
+        "snow",
+        "cold",
+        "winter",
+        "summer",
+        "hot",
+        "rain",
+        "temperature",
+        "climate",
+        "weather in toledo",
+        "how's the weather",
+        "hows the weather",
+        "weather like"
+      ],
+      "answer": "Toledo winters are no joke ❄️ Lebanon's weather is a lot kinder, I'll say that much. I'm an afternoon person anyway, so I just wait for the sun to show up ☀️"
+    },
+    {
+      "id": "toledo",
+      "kw": [
+        "like toledo",
+        "toledo like",
+        "glass city",
+        "mud hens",
+        "life in toledo",
+        "living in toledo",
+        "do you like ohio",
+        "like ohio"
+      ],
+      "answer": "Toledo's been home since I started university in 2017 📍 It's quiet, affordable, and great for getting research done. Plus, the University of Toledo gave me all three of my degrees 🎓"
+    },
+    {
+      "id": "favorites",
+      "generic": true,
+      "kw": [
+        "favorite",
+        "favourite",
+        "fav",
+        "prefer",
+        "like best",
+        "like most",
+        "best"
+      ],
+      "cases": [
+        {
+          "when": [
+            "color",
+            "colour"
+          ],
+          "answer": "Blue 💙 Judging by this website, that probably wasn't hard to guess."
+        },
+        {
+          "when": [
+            "movie",
+            "movies",
+            "film",
+            "films"
+          ],
+          "answer": "Anything with hackers in it, as long as nobody 'hacks the mainframe' by typing really fast 😄 For a real top-3, you'd have to ask the real me."
+        },
+        {
+          "when": [
+            "show",
+            "shows",
+            "series",
+            "tv",
+            "netflix",
+            "anime"
+          ],
+          "answer": "That's one the real Jalal never told his digital clone 😅 Ask him directly: [jalalabdelhalim1@gmail.com](mailto:jalalabdelhalim1@gmail.com)"
+        },
+        {
+          "when": [
+            "book",
+            "books",
+            "read",
+            "reading",
+            "author"
+          ],
+          "answer": "These days it's mostly papers 📄 My reading list is about 90% arXiv lol."
+        },
+        {
+          "when": [
+            "season"
+          ],
+          "answer": "Not Toledo winter, that's for sure ❄️"
+        },
+        {
+          "when": [
+            "number"
+          ],
+          "answer": "42 🤓 Obviously."
+        },
+        {
+          "when": [
+            "animal"
+          ],
+          "answer": "That's one the real Jalal never told his digital clone 😅 Ask him directly: [jalalabdelhalim1@gmail.com](mailto:jalalabdelhalim1@gmail.com)"
+        },
+        {
+          "when": [
+            "song",
+            "songs",
+            "band",
+            "artist",
+            "singer",
+            "music",
+            "genre"
+          ],
+          "answer": "I play piano 🎹 so my music taste is all over the place. Ask the real me for a playlist 😄"
+        },
+        {
+          "when": [
+            "team",
+            "club",
+            "sport",
+            "sports"
+          ],
+          "answer": "I'm more of a player than a watcher: table tennis 🏓 is my sport."
+        },
+        {
+          "when": [
+            "place",
+            "city",
+            "country",
+            "destination"
+          ],
+          "answer": "Lebanon 🇱🇧 will always be home. Beyond that, I just love exploring new cities ✈️"
+        },
+        {
+          "when": [
+            "os",
+            "operating system",
+            "distro"
+          ],
+          "answer": "Linux 🐧 I started on Parrot OS, and these days I run a lot of Ubuntu Server."
+        },
+        {
+          "when": [
+            "tool",
+            "software",
+            "app"
+          ],
+          "answer": "Proxmox 🖥️ It's the backbone of basically everything I build."
+        }
+      ],
+      "answer": "Tough one 😄 The favorites I'm sure about: burgers 🍔, coffee ☕, Watch Dogs 🎮, table tennis 🏓, and Python 🐍. Anything else, I'd have to think about."
+    },
+    {
+      "id": "opinion",
+      "generic": true,
+      "kw": [
+        "what do you think",
+        "your opinion",
+        "opinion",
+        "thoughts on",
+        "how do you feel",
+        "do you think",
+        "do you believe",
+        "should i"
+      ],
+      "answer": "Hmm, that needs more than a scripted brain 🤔 Ask the real me: [jalalabdelhalim1@gmail.com](mailto:jalalabdelhalim1@gmail.com)"
+    },
+    {
+      "id": "ai_future",
+      "kw": [
+        "future of ai",
+        "will ai",
+        "ai replace",
+        "ai take",
+        "agi",
+        "dangerous ai",
+        "ai safe",
+        "ai safety",
+        "is ai",
+        "artificial intelligence"
+      ],
+      "answer": "AI is a tool, and like everything in security, it cuts both ways ⚔️ The same models that detect attacks can be fooled by adversarial inputs. That's literally what my research is about: making ML-based security trustworthy.",
+      "more": "If you want the deep version, read my [ICISSP 2026 paper](https://www.scitepress.org/Papers/2026/146389/146389.pdf) on black-box attacks against intrusion detectors 📄"
+    },
+    {
+      "id": "security_tips",
+      "kw": [
+        "password",
+        "passwords",
+        "stay safe",
+        "secure my",
+        "protect",
+        "protect myself",
+        "2fa",
+        "mfa",
+        "two factor",
+        "vpn",
+        "antivirus",
+        "phishing",
+        "scam",
+        "tips",
+        "security tips",
+        "got hacked",
+        "been hacked",
+        "i was hacked"
+      ],
+      "answer": "My quick security checklist 🔐\n• Use a password manager and a unique password everywhere\n• Turn on 2FA (an authenticator app beats SMS)\n• Update your devices; most attacks hit old bugs\n• Be suspicious of urgent emails and links\n• Back up anything you can't lose",
+      "cases": [
+        {
+          "when": [
+            "got hacked",
+            "been hacked",
+            "i was hacked"
+          ],
+          "answer": "Sorry to hear that 😟 First: change the password from a clean device, turn on 2FA, log out other sessions, and check your recovery email and phone. If it's a bank or work account, call them right away."
+        }
+      ]
+    },
+    {
+      "id": "hack_request",
+      "kw": [
+        "hack my",
+        "hack into",
+        "can you hack",
+        "hack someone",
+        "hack instagram",
+        "hack facebook",
+        "hack snapchat",
+        "hack wifi",
+        "hack an account",
+        "hack a",
+        "hack my ex",
+        "ddos"
+      ],
+      "answer": "Nope 😄 I only hack machines I'm allowed to: lab environments, CTFs, and the workshop VMs my students break into. Everything else is a crime, and I like my freedom."
+    },
+    {
+      "id": "hacking",
+      "kw": [
+        "hacker",
+        "hacking",
+        "ethical hacking",
+        "ethical hacker",
+        "penetration testing",
+        "penetration",
+        "pentest",
+        "pentesting",
+        "pen test",
+        "red team",
+        "blue team",
+        "hack"
+      ],
+      "answer": "Ethical hacking is a big part of what I do 💻 I do penetration testing in lab environments, TA'd Computer Hacking & Forensic Analysis, train our CyberForce team, and teach middle and high schoolers to break into (their own) machines."
+    },
+    {
+      "id": "get_into_security",
+      "kw": [
+        "how to get into",
+        "how do i get into",
+        "how can i get into",
+        "how do i start",
+        "where to start",
+        "get started",
+        "learn cybersecurity",
+        "learn hacking",
+        "learn security",
+        "beginner",
+        "advice",
+        "career advice",
+        "recommend",
+        "resources",
+        "roadmap",
+        "get into cybersecurity",
+        "get into security",
+        "get into hacking",
+        "should i do a phd",
+        "phd advice",
+        "is a phd worth it",
+        "worth doing a phd"
+      ],
+      "answer": "Here's what worked for me 🚀\n1. Install Linux and live in it (I started with Parrot OS 🐧)\n2. Build a small lab: a couple of VMs you're allowed to break\n3. Do CTFs; they teach more than any certificate\n4. Learn Python to automate everything\n5. Pick a niche you love and go deep",
+      "cases": [
+        {
+          "when": [
+            "phd",
+            "grad school",
+            "research"
+          ],
+          "answer": "PhD advice 🎓 Pick an advisor you get along with, publish early (even small papers), and build things. Research gets a lot easier when you can make your own experiments run."
+        }
+      ]
+    },
+    {
+      "id": "linux",
+      "kw": [
+        "operating system",
+        "windows",
+        "mac",
+        "macos",
+        "distro",
+        "ubuntu",
+        "arch",
+        "debian",
+        "fedora",
+        "parrot",
+        "linux or windows",
+        "windows or mac"
+      ],
+      "answer": "Linux for anything serious 🐧 I started on Parrot OS, and these days I run a lot of Ubuntu Server on Proxmox."
+    },
+    {
+      "id": "editor",
+      "kw": [
+        "vim",
+        "emacs",
+        "nano",
+        "vscode",
+        "vs code",
+        "editor",
+        "ide",
+        "tabs or spaces",
+        "spaces or tabs"
+      ],
+      "answer": "I'm staying out of the vim vs nano war 😄 As long as the code runs, I'm happy."
+    },
+    {
+      "id": "phone",
+      "kw": [
+        "phone number",
+        "your number",
+        "call you",
+        "text you",
+        "whatsapp",
+        "phone",
+        "iphone",
+        "android"
+      ],
+      "answer": "Email's the best way to reach me 📬 [jalalabdelhalim1@gmail.com](mailto:jalalabdelhalim1@gmail.com)",
+      "cases": [
+        {
+          "when": [
+            "iphone",
+            "android"
+          ],
+          "answer": "That's one the real Jalal never told his digital clone 😅 Ask him directly: [jalalabdelhalim1@gmail.com](mailto:jalalabdelhalim1@gmail.com)"
+        }
+      ]
+    },
+    {
+      "id": "website",
+      "kw": [
+        "website",
+        "this site",
+        "your site",
+        "built this",
+        "made this",
+        "build this site",
+        "github pages",
+        "how was this built",
+        "source code",
+        "html",
+        "web design",
+        "this website",
+        "your website",
+        "build this website",
+        "build the website",
+        "make this website",
+        "this page"
+      ],
+      "answer": "This site is plain HTML, CSS, and JavaScript on GitHub Pages 🌐 No frameworks. Even this chatbot runs entirely in your browser: it matches keywords against a JSON file, no server and no AI behind it."
+    },
+    {
+      "id": "analytics",
+      "kw": [
+        "tracking me",
+        "track me",
+        "are you tracking",
+        "cookies",
+        "cookie",
+        "analytics",
+        "goatcounter",
+        "privacy policy",
+        "collect data",
+        "my data",
+        "spying"
+      ],
+      "answer": "I use GoatCounter for simple visit counts 📊 No cookies and no personal profiles. If you want to see what websites *could* learn about you, try my [privacy inspector](inspector.html) 🕵️"
+    },
+    {
+      "id": "meaning",
+      "kw": [
+        "meaning of life",
+        "purpose of life",
+        "why are we here",
+        "universe",
+        "answer to everything"
+      ],
+      "answer": "42 🤓 Everyone knows that."
+    },
+    {
+      "id": "time",
+      "kw": [
+        "what time",
+        "time is it",
+        "what day",
+        "today's date",
+        "todays date",
+        "what date",
+        "current time"
+      ],
+      "answer": "My clock is permanently stuck on 'paper deadline season' ⏰ Check the corner of your screen for the real time 😄"
+    },
+    {
+      "id": "math",
+      "kw": [
+        "math",
+        "calculate",
+        "2+2",
+        "1+1",
+        "solve",
+        "equation",
+        "plus",
+        "times",
+        "divided"
+      ],
+      "answer": "Python can do that way faster than me 🐍 (If it was 2+2, it's 4. I'm pretty confident about that one.)"
+    },
+    {
+      "id": "insult_mild",
+      "kw": [
+        "boring",
+        "bad bot",
+        "useless",
+        "lame",
+        "annoying",
+        "you suck at",
+        "worst bot",
+        "not helpful",
+        "unhelpful"
+      ],
+      "answer": "Ouch 😅 I'm doing my best with a JSON file and some keywords! Try asking another way, or email the real me: [jalalabdelhalim1@gmail.com](mailto:jalalabdelhalim1@gmail.com)"
+    },
+    {
+      "id": "name",
+      "kw": [
+        "your name",
+        "what should i call you",
+        "nickname",
+        "call you",
+        "name mean",
+        "meaning of your name",
+        "jalal mean"
+      ],
+      "answer": "Just Jalal 😊 Full name Jalal Abdel Halim.",
+      "cases": [
+        {
+          "when": [
+            "name mean",
+            "meaning of your name",
+            "jalal mean"
+          ],
+          "answer": "Jalal is an Arabic name that means 'majesty' or 'greatness' ✨ No pressure, right? lol"
+        }
+      ]
+    },
+    {
+      "id": "sports_watch",
+      "kw": [
+        "football",
+        "soccer",
+        "basketball",
+        "world cup",
+        "nfl",
+        "nba",
+        "fifa",
+        "messi",
+        "ronaldo",
+        "baseball",
+        "hockey"
+      ],
+      "answer": "Sports-wise, table tennis 🏓 is my thing, and I recently started running 🏃 For anything else, you'd have to ask the real me 😄"
+    },
+    {
+      "id": "music_q",
+      "kw": [
+        "listen to",
+        "music do you",
+        "playlist",
+        "spotify",
+        "concert",
+        "sing",
+        "singing"
+      ],
+      "answer": "I play piano 🎹 so I'm a bit all over the place with music. Ask the real me for a playlist 😄"
+    },
+    {
+      "id": "metrics",
+      "kw": [
+        "citations",
+        "citation",
+        "h-index",
+        "h index",
+        "google scholar",
+        "orcid",
+        "researchgate",
+        "impact"
+      ],
+      "answer": "You can find my citations on [Google Scholar](https://scholar.google.com/citations?user=YYKzHkcAAAAJ) 📚 and my ORCID is [0000-0001-9829-8228](https://orcid.org/0000-0001-9829-8228)."
+    },
+    {
+      "id": "presentations",
+      "kw": [
+        "talk",
+        "talks",
+        "presentation",
+        "presented",
+        "present",
+        "speak at",
+        "keynote",
+        "design expo",
+        "poster"
+      ],
+      "answer": "I presented our black-box adversarial ML work at the University of Toledo College of Engineering Design Expo in 2026 🎤 Funny thing: I used to hate presenting, and now I actually enjoy it."
+    },
+    {
+      "id": "dream",
+      "kw": [
+        "dream",
+        "dream job",
+        "where do you see yourself",
+        "five years",
+        "5 years",
+        "ten years",
+        "10 years",
+        "ambition",
+        "bucket list"
+      ],
+      "answer": "Long term, I want to be a professor 🎓 running a lab where students get to break things safely in isolated environments, and doing research that makes ML-based security actually trustworthy."
+    },
+    {
+      "id": "motivation",
+      "kw": [
+        "motivate",
+        "motivation",
+        "motivated",
+        "passion",
+        "passionate",
+        "what drives you",
+        "why do you love",
+        "enjoy most",
+        "love about your work"
+      ],
+      "answer": "The moment something I built actually works 😄 Whether it's an attack that slips past a detector or a student finally getting root on their first machine, that's what keeps me going."
+    },
+    {
+      "id": "stress",
+      "kw": [
+        "stress",
+        "stressed",
+        "burnout",
+        "burn out",
+        "work life balance",
+        "work-life balance",
+        "unwind",
+        "mental health",
+        "how do you relax"
+      ],
+      "answer": "Table tennis 🏓, cooking 🍳, a run 🏃, or a few hours of PlayStation 🎮 Anything that gets me away from a terminal for a bit."
+    },
+    {
+      "id": "acknowledge",
+      "generic": true,
+      "kw": [
+        "ok",
+        "okay",
+        "k",
+        "cool cool",
+        "got it",
+        "alright",
+        "sure",
+        "yes",
+        "yeah",
+        "yep",
+        "no",
+        "nope",
+        "nah",
+        "lol",
+        "lmao",
+        "haha",
+        "hahaha",
+        "hmm",
+        "wow",
+        "interesting",
+        "really",
+        "oh i see",
+        "ah i see",
+        "i understand",
+        "makes sense"
+      ],
+      "answer": [
+        "😄 Anything else you want to know?",
+        "Ask me anything else! Research, hobbies, or a cybersecurity joke 🙃",
+        "Cool 😊 What else is on your mind?"
+      ]
+    },
+    {
+      "id": "lifestyle",
+      "kw": [
+        "alcohol",
+        "drink alcohol",
+        "beer",
+        "wine",
+        "smoke",
+        "smoking",
+        "vape",
+        "vaping",
+        "weed",
+        "party",
+        "partying",
+        "vegetarian",
+        "vegan",
+        "diet",
+        "gym",
+        "workout",
+        "work out",
+        "lift",
+        "exercise"
+      ],
+      "answer": "I'll keep that one personal 🙂 The only drink this chatbot officially endorses is coffee ☕",
+      "cases": [
+        {
+          "when": [
+            "vegetarian",
+            "vegan",
+            "diet"
+          ],
+          "answer": "Definitely not vegetarian 😄 My favorite food is burgers 🍔"
+        },
+        {
+          "when": [
+            "gym",
+            "workout",
+            "work out",
+            "lift",
+            "exercise"
+          ],
+          "answer": "I recently started running 🏃 and I play table tennis 🏓 whenever I can. That's my workout."
+        }
+      ]
+    },
+    {
+      "id": "dislikes",
+      "kw": [
+        "hate",
+        "dislike",
+        "pet peeve",
+        "pet peeves",
+        "afraid",
+        "scared",
+        "fear",
+        "fears",
+        "phobia",
+        "annoys you",
+        "can't stand"
+      ],
+      "answer": [
+        "Typing a command in the wrong terminal 😱 Every sysadmin's nightmare.",
+        "Slow WiFi, LaTeX errors with no line number, and Toledo winters ❄️ In that order."
+      ]
+    },
+    {
+      "id": "zodiac",
+      "kw": [
+        "star sign",
+        "zodiac",
+        "horoscope",
+        "astrology",
+        "sign are you"
+      ],
+      "answer": "No idea 😄 I trust encryption more than the stars 🔐✨"
+    },
+    {
+      "id": "personality",
+      "kw": [
+        "introvert",
+        "extrovert",
+        "personality",
+        "describe yourself",
+        "three words",
+        "3 words",
+        "what are you like",
+        "kind of person"
+      ],
+      "answer": "Curious, hands-on, and stubborn about getting things to work 😄 I used to hate presenting and now I enjoy it, so I'd say somewhere between introvert and extrovert."
+    },
+    {
+      "id": "socials",
+      "kw": [
+        "instagram",
+        "insta",
+        "twitter",
+        "facebook",
+        "tiktok",
+        "snapchat",
+        "social accounts",
+        "socials",
+        "follow you",
+        "youtube"
+      ],
+      "answer": "LinkedIn is the best place to find me online 🙂 [linkedin.com/in/jalalabdelhalim](https://www.linkedin.com/in/jalalabdelhalim)"
+    },
+    {
+      "id": "github",
+      "kw": [
+        "github",
+        "git hub",
+        "your code",
+        "code samples",
+        "repositories",
+        "repo"
+      ],
+      "answer": "No public GitHub link on here yet 🙂 If you'd like code from one of my papers or projects, email me at [jalalabdelhalim1@gmail.com](mailto:jalalabdelhalim1@gmail.com)."
+    },
+    {
+      "id": "cover_letter",
+      "kw": [
+        "cover letter",
+        "motivation letter",
+        "letter of motivation",
+        "references",
+        "reference",
+        "recommendation letter",
+        "letters of recommendation"
+      ],
+      "answer": "Happy to send a tailored cover letter for your position 📄 Email me at [jalalabdelhalim1@gmail.com](mailto:jalalabdelhalim1@gmail.com). My full [CV](resume.html) is here too.",
+      "cases": [
+        {
+          "when": [
+            "references",
+            "reference",
+            "recommendation letter",
+            "letters of recommendation"
+          ],
+          "answer": "My references are listed at the end of my [CV](resume.html), including my PhD advisor, Prof. Weiqing Sun 📄 For anything more, email me at [jalalabdelhalim1@gmail.com](mailto:jalalabdelhalim1@gmail.com)."
+        }
+      ]
+    },
+    {
       "id": "bot",
       "generic": true,
       "kw": [
@@ -858,7 +2041,12 @@
         "really you",
         "human",
         "ai",
-        "clone"
+        "clone",
+        "robot",
+        "who made you",
+        "who built you",
+        "who created you",
+        "real person"
       ],
       "answer": "Honestly? This is a scripted version of me 🤖 No LLM, no server: it matches keywords right in your browser, and the typing is just for fun lol. For the real me, email [jalalabdelhalim1@gmail.com](mailto:jalalabdelhalim1@gmail.com)."
     },
